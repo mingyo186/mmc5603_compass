@@ -1,0 +1,28 @@
+mmc5603_compass_node:
+  ros__parameters:
+    # ── Fake Mode ──────────────────────────────────────
+    fake_mode: true             # true: random data, false: real I2C
+
+    # ── I2C Settings ────────────────────────────────────
+    i2c_bus: 1                  # /dev/i2c-1
+    device_address: 0x30        # MMC5603 fixed address
+
+    # ── Publish Rate ────────────────────────────────────
+    publish_rate: 10.0          # Hz
+
+    # ── TF Frame ────────────────────────────────────────
+    frame_id: "mag_link"
+
+    # ── Output Data Rate (sensor internal) ──────────────
+    #   1-255 Hz (continuous mode)
+    odr: 100
+
+    # ── Bandwidth (measurement time) ────────────────────
+    #   6.6ms, 3.5ms, 2.0ms, 1.2ms
+    bandwidth: "6.6ms"
+
+    # ── Automatic Set/Reset ─────────────────────────────
+    auto_set_reset: true        # Eliminates magnetic offset
+
+    # ── Covariance (diagonal) ──────────────────────────
+    magnetic_field_covariance: 0.0  # T² (0 = unknown)
